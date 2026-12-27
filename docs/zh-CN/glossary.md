@@ -35,7 +35,7 @@ API、SDK、MCP 和这些文档中用到的术语。API 名称用 `code` 格式�
 | 导入（Ingest） | `POST /v2/spaces/{space_id}/ingest`。把一段文本、一个网址或一段对话存为 Entry。 |
 | 任务（Job） | 对 Entry 的后台工作，例如解析、索引或提炼。`GET /v2/jobs/{job_id}` 返回它的状态。 |
 | 知识库（Knowledge base） | Mirabase 根据你的文件构建、用于检索的内容：带偏移的分块、嵌入（向量）、全文索引和摘要。它来自各个版本，并随版本变化而重建。 |
-| 知识项（Knowledge item） | 从文档中提取的一条事实，并保留支持它的那句原文。属于可选的知识层（`MIRABASE_KNOWLEDGE_MAP`，自部署和 Mirabase Cloud 上都默认开启）。 |
+| 知识条目（Knowledge item） | 从文档中提取的一条事实，并保留支持它的那句原文。属于可选的知识层（`MIRABASE_KNOWLEDGE_MAP`，自部署和 Mirabase Cloud 上都默认开启）。 |
 | 精简 MCP 端点（`/mcp/lean`） | 固定六个工具的 MCP 端点，供上下文余量很小的 Agent 使用，工具名很短，如 `mira_search`。在 Cloud 上登录后访问 `/mcp` 同样得到精简工具集；用 Key 访问 `/mcp` 则列出所有工具集，所以到达 `mira.*` 的方式不止 `/mcp/full` 一种。见 [MCP](../mcp.md#toolsets)。 |
 | 词法检索（Lexical search） | 在文本中匹配查询词的搜索，也叫全文检索。 |
 | LLM | 大语言模型。Mirabase 用它来生成回答、提炼记忆和写摘要。 |
@@ -51,8 +51,8 @@ API、SDK、MCP 和这些文档中用到的术语。API 名称用 `code` 格式�
 | 来源（Provenance） | 一条记忆或一个版本从哪里来：来源文本、主体和时间。 |
 | 清除（Purge） | 把一个 Entry 从回收站中永久删除，无法撤销。只由这个 Entry 支持的记忆会一起删除，该文件以及它在 Space 各分支上的相同副本也一样。 |
 | 重排（Rerank） | 由重排模型对检索到的片段做第二轮打分。可选。 |
-| 还原（Revert） | 把较早版本的内容写成一个新版本。历史会保留。 |
-| 根 Key（Root key） | 一个主体的 Key：租户的第一个 `tenant_admin`（所有者）。它在租户创建时生成：由 `bootstrap`、由 `local` 租户的入门环境，或保存在单机部署的 `.self-host/root-key.json` 中。它无所不能，包括签发 Key，所以绝不要交给 Agent。 |
+| 回滚（Revert） | 把较早版本的内容写成一个新版本。历史会保留。 |
+| 根 Key（Root key） | 一个主体的 Key：租户的第一个 `tenant_admin`（所有者）。它在租户创建时生成：由 `bootstrap` 生成，由入门环境为租户 `local` 生成，或保存在单机部署的 `.self-host/root-key.json` 中。它无所不能，包括签发 Key，所以绝不要交给 Agent。 |
 | 搜索（Search） | `POST /v2/retrieval/search`。按相关度排序的片段，每个都带有文件、版本和偏移。 |
 | 技能（Skill） | Space 中 `/.mirabase/skills/<name>/` 下的一个 `SKILL.md`。上下文包会按名称和描述把它提供给 Agent。 |
 | 快照（Snapshot） | Space 文件树在某一时刻的只读副本。 |
@@ -60,7 +60,7 @@ API、SDK、MCP 和这些文档中用到的术语。API 名称用 `code` 格式�
 | 替身模型（Stand-in model） | `./scripts/setup-models.sh --provider stand-in`。这是入门环境中聊天模型的空闲替身（`examples/stub-model`），用于演示、示例和测试。它不是语言模型，所以不要用它处理你自己的文件。见 [Stub model](../../examples/stub-model/README.md)。 |
 | 入门环境（Starter） | `compose.quickstart.yml` 部署：它运行引擎、PostgreSQL 和一个小型本地嵌入模型，用于试用 Mirabase 和开发；不适合存放真实数据。见[自部署](../self-hosting.md#starter)。 |
 | 租户（Tenant） | 一次安装中，一个账户相互隔离的数据。隔离由数据库保证。 |
-| 档位（Tier） | 上下文请求的搜索力度：`fast`（只做词法检索，不用嵌入或重排模型）、`standard`（默认：词法加稠密检索，再重排）或 `deep`（同 `standard`，候选数量多一倍以上）。 |
+| 档位（Tier） | 上下文请求的搜索力度：`fast`（只做词法检索，不用嵌入或重排模型）、`standard`（默认：词法加稠密检索，再重排）或 `deep`（同 `standard`，候选数量加倍）。 |
 | Token | 模型文本的计量单位。上下文包和记忆文件都按 token 计算大小。 |
 | 工具集（Toolset） | 一组命名的 MCP 工具（`core`、`history`、`memory`、`ingest`、`answer`、`knowledge`）。`/mcp?toolsets=` 只列出指定的那些。见 [MCP](../mcp.md#toolsets)。 |
 | 回收站（Trash） | 被删除的文件去的地方。清除之前都可以恢复：`GET /v2/entries?trashed=true` 列出回收站，`POST /v2/entries/{entry_id}/restore` 把条目放回原路径。 |
